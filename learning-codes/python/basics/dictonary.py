@@ -1,23 +1,68 @@
-# dictonary = a collection of key-value pairs. ordered and unchangeable. allows duplicate values but not duplicate keys.
 
+# Dictionary = A collection of key-value pairs.
+# Dictionaries are ordered, mutable, and do not allow duplicate keys.
+
+# Creating a dictionary
 capitals = {
-    "USA": "Washington DC", 
+    "USA": "Washington DC",
     "India": "New Delhi",
     "China": "Beijing",
     "Russia": "Moscow"
 }
 
-#print(dir(capitals)) # dir() function returns all the methods and attributes of the specified object, without the values.
-#print(help(capitals)) # help() function returns the documentation of the specified object, function, class, method or module.
-print (capitals.get("USA")) # get() method returns the value of the specified key.
-print (capitals.get("India")) # get() method returns the value of the specified key.
-print (capitals.get("China")) # get() method returns the value of the specified key.
-print (capitals.get("Russia")) # get() method returns the value of the specified key.
 
+# Accessing dictionary values using get()
+# get() returns the value associated with the specified key.
+print(capitals.get("USA"))
+print(capitals.get("India"))
+print(capitals.get("China"))
+print(capitals.get("Russia"))
+
+
+# Checking if a key exists in the dictionary
 if capitals.get("Russia"):
     print("The capital exists")
 else:
     print("The capital does not exist")
 
-capitals.update({"Germany": "Berlin"}) # update() method updates the dictionary with the specified key-value pairs.
+
+# Adding or updating dictionary elements
+# update() adds new key-value pairs or updates existing ones.
+capitals.update({"Germany": "Berlin"})
 print(capitals)
+
+
+# Removing dictionary elements
+# pop() removes the specified key and returns its value.
+capitals.pop("China")
+print(capitals)
+
+# popitem() removes the last inserted key-value pair.
+capitals.popitem()
+print(capitals)
+
+# clear() removes all key-value pairs from the dictionary.
+# capitals.clear()
+# print(capitals)
+
+
+# Getting all dictionary keys
+# keys() returns a view containing all the keys.
+keys = capitals.keys()
+
+for key in keys:
+    print(key)
+
+
+# Getting all dictionary values
+# values() returns a view containing all the values.
+values = capitals.values()
+
+for value in values:
+    print(value)
+
+
+# Getting all key-value pairs
+# items() returns a view containing key-value pairs as tuples.
+items = capitals.items()
+print(items)
