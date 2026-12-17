@@ -25,13 +25,13 @@ Last reviewed: **December 2026**
 | [Python fundamentals](#1-python-fundamentals) | 🟢 Working | [`curriculum/`](curriculum/) |
 | [Data structures](#2-data-structures) | 🟢 Working | [`curriculum/`](curriculum/) |
 | [Functions and scope](#3-functions-and-scope) | 🟢 Working | [`functions.md`](curriculum/functions.md) |
-| [Error handling and files](#4-error-handling-and-files) | 🟢 Working | [`exception_handling.md`](curriculum/exception_handling.md) |
+| [Error handling and files](#4-error-handling-and-files) | 🟢 Working | [`exception_handling.md`](curriculum/exception_handling.md), [`main.py`](experiments/projects/python/markdown-to-html/main.py) |
 | [Object-oriented basics](#5-object-oriented-basics) | 🟡 Learning | [`OOPs-basic.md`](curriculum/OOPs-basic.md) |
 | [NumPy](#6-numpy) | 🟢 Working | [`experiments/learning-codes/library/numpy/`](experiments/learning-codes/library/numpy/) |
 | [Linear algebra with code](#7-linear-algebra-with-code) | 🟡 Learning | [`experiments/learning-codes/linalg/`](experiments/learning-codes/linalg/) |
 | [SciPy](#8-scipy) | 🟡 Learning | [`experiments/learning-codes/library/scipy/`](experiments/learning-codes/library/scipy/), [`curriculum/scipy/`](curriculum/scipy/) |
 | [Plotting and data (Matplotlib, pandas)](#9-plotting-and-data-matplotlib-pandas) | 🟡 Learning | [`library/matplotlib/`](experiments/learning-codes/library/matplotlib/), [`library/pandas/`](experiments/learning-codes/library/pandas/) |
-| [Building a program](#10-building-a-program) | 🟡 Learning | [`SpendSense.py`](experiments/projects/numpy/SpendSense.py) |
+| [Building a program](#10-building-a-program) | 🟡 Learning | [`SpendSense.py`](experiments/projects/numpy/SpendSense.py), [`main.py`](experiments/projects/python/markdown-to-html/main.py) |
 | [Tooling and quality](#11-tooling-and-quality) | 🟡 Learning | [`ci.yml`](.github/workflows/ci.yml), [`Makefile`](Makefile) |
 | [Git and GitHub](#12-git-and-github) | 🟢 Working | [commit history](https://github.com/yashvardhansingh442-dev/python-deep-dive/commits/main) |
 | [Testing](#13-testing) | 🟡 Learning | [`test_inputs.py`](tests/test_inputs.py) |
@@ -92,7 +92,7 @@ Last reviewed: **December 2026**
 |---|---|---|
 | Exceptions | `try` / `except` / `else` / `finally`, catching specific exceptions, reading the exception object | [`exception_handling.md`](curriculum/exception_handling.md) |
 | Raising errors | Raise built-in exceptions and define custom ones | same note |
-| File I/O | Open files with `with`, read and write text, handle missing files safely | [`files_io.md`](curriculum/files_io.md) |
+| File I/O | Open files with `with`, read and write text, handle missing files safely | [`files_io.md`](curriculum/files_io.md), [`main.py`](experiments/projects/python/markdown-to-html/main.py) |
 | Defensive input | Reject bad values (non-numbers, negatives, wrong counts, `nan` and `inf`) instead of crashing | [`inputs.py`](src/pydeep/inputs.py), [`shoppin-cart.py`](experiments/learning-codes/python/shoppin-cart.py) |
 
 ---
@@ -185,13 +185,13 @@ Last reviewed: **December 2026**
 
 | Skill | What I can do | Evidence |
 |---|---|---|
-| Structuring a script | Split a program into small functions with docstrings | [`SpendSense.py`](experiments/projects/numpy/SpendSense.py) |
-| Combining inputs into arrays | Turn several validated inputs into a `(days, categories)` NumPy array with `np.column_stack` | same file |
+| Structuring a script | Split a program into small functions with docstrings | [`SpendSense.py`](experiments/projects/numpy/SpendSense.py), [`main.py`](experiments/projects/python/markdown-to-html/main.py) |
+| Combining inputs into arrays | Turn several validated inputs into a `(days, categories)` NumPy array with `np.column_stack` | [`SpendSense.py`](experiments/projects/numpy/SpendSense.py) |
 | Planning in small steps | Build the input layer first, then the report | [README roadmap](README.md#9-roadmap) |
-| Entry point | Use `main()` and `if __name__ == "__main__":` | same file |
+| Entry point | Use `main()` and `if __name__ == "__main__":` | [`SpendSense.py`](experiments/projects/numpy/SpendSense.py), [`main.py`](experiments/projects/python/markdown-to-html/main.py) |
 | Separating logic from I/O | Input helpers take `input_fn`/`output_fn`, so they can be tested | [`inputs.py`](src/pydeep/inputs.py) |
 
-**Still to learn:** command-line arguments, packaging a small tool, finishing a project end to end (SpendSense still has no report).
+**Still to learn:** command-line arguments, packaging a small tool, finishing a project end to end (`SpendSense` still has no report).
 
 ---
 
@@ -260,7 +260,7 @@ No claims yet. These are the topics I intend to study and then write up with exp
 
 ## Current focus
 
-1. Finish SpendSense: summary report, then use the income value it already collects.
+1. Finish `SpendSense`: summary report, then use the income value it already collects.
 2. Move reusable pieces into `src/pydeep/` with real tests, including fixtures.
 3. Clean up the lint warnings in `experiments/learning-codes/` and add coverage and format checks to CI.
 4. Start the debugging casebook: small broken examples, the cause and the fix.
