@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "python-deep-dive"
 version = "0.1.0"
 description = "Projects, bug write-ups, from-scratch rebuilds and experiments from learning Python properly."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "Yash Vardhan Singh" }]
 requires-python = ">=3.11"
 keywords = ["python", "learning", "deep-dive", "portfolio"]
@@ -15,7 +15,6 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "License :: OSI Approved :: MIT License",
 ]
 # The reusable package (src/pydeep) has no runtime dependencies yet.
 # Add numpy here only if src/pydeep itself imports it.
@@ -27,12 +26,15 @@ dev = [
     "pytest-cov>=5",
     "ruff>=0.6",
     "mypy>=1.10",
-    "numpy>=1.26",  # used by projects/numpy and learning-codes/linalg
-    "matplotlib>=3.8",  # used by learning-codes/linalg/equation.py
+    "numpy>=1.26",  # used by experiments/projects/numpy and experiments/learning-codes/linalg
+    "matplotlib>=3.8",  # used by experiments/learning-codes/linalg/equation.py
 ]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+pydeep = ["py.typed"]
 
 # ---- pytest -----------------------------------------------------------------
 [tool.pytest.ini_options]
@@ -76,7 +78,7 @@ select = [
 # fixes/ keeps deliberately broken code, so don't lint-fail on it
 "fixes/**" = ["E", "F", "B", "SIM", "N"]
 "tests/**" = ["B011"]
-# learning-codes/ are study notes with long explanatory comments
+# experiments/learning-codes/ are study notes with long explanatory comments
 "experiments/learning-codes/**" = ["E501"]
 "experiments/learning-codes/**/*.ipynb" = ["B018", "B015", "C408", "C405", "SIM222", "SIM223"]
 
