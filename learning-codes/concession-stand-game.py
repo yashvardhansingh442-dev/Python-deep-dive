@@ -1,2 +1,0 @@
-# Concession stand game simulation
-
