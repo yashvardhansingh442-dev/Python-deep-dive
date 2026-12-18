@@ -58,7 +58,7 @@ Every topic follows a five-step workflow:
 | Folder / File | Purpose | Current Contents |
 |---|---|---|
 | [`curriculum/`](curriculum/) | Beginner-friendly notes with runnable examples | 15 core Python notes, NumPy guide, SciPy Modules 0–2 |
-| [`experiments/learning-codes/`](experiments/learning-codes/) | Hands-on practice scripts and notebooks | 98 Python scripts and 8 Jupyter notebooks |
+| [`experiments/learning-codes/`](experiments/learning-codes/) | Hands-on practice scripts and notebooks | 100 Python study scripts, 8 Jupyter notebooks, and a generated Django starter project |
 | [`experiments/projects/`](experiments/projects/) | Small programs built from what I learn | 2 projects (`SpendSense`, `markdown-to-html`) |
 | [`docs/`](docs/) | Reference books, research papers, and reading notes | 6 books, 14 papers, 12 paper summaries |
 | [`src/pydeep/`](src/pydeep/) | Reusable, strictly typed Python package | Validated CLI input helpers (`inputs.py`) |
@@ -131,7 +131,7 @@ Each core note explains **what the concept is**, shows **short runnable examples
 1. **SpendSense** ([`experiments/projects/numpy/SpendSense.py`](experiments/projects/numpy/SpendSense.py)) — A CLI spending tracker built with NumPy.
    - *Done:* Collects validated daily expenses across four categories (`Food`, `Transportation`, `Entertainment`, `Bills`) and monthly income into a `(days, categories)` array using [`pydeep.inputs`](src/pydeep/inputs.py).
    - *Next:* Build the summary report (category totals, highest-spend day, savings vs. income) with unit tests.
-2. **Markdown to HTML** ([`experiments/projects/python/markdown-to-html/main.py`](experiments/projects/python/markdown-to-html/main.py)) — A minimal file-reading and HTML-template generator using `pathlib`.
+2. **Markdown to HTML** ([`experiments/projects/python/markdown-to-html/main.py`](experiments/projects/python/markdown-to-html/main.py)) — A minimal file-reading and HTML-template generator using `pathlib`. It currently wraps the raw Markdown text in an HTML page (`white-space: pre-wrap`); converting headings, emphasis and lists is the next step.
 
 ---
 
@@ -172,7 +172,7 @@ Run SpendSense:
 | `make typecheck` | Run `mypy --strict src/` |
 | `make test` | Run `pytest` |
 | `make cov` | Run `pytest` with branch coverage (fails under 85%) |
-| `make check` | Run lint, typecheck, and tests (matches CI) |
+| `make check` | Run lint, typecheck, and tests (CI also runs the format check and the coverage gate) |
 | `make clean` | Remove caches and build artifacts |
 
 </details>
@@ -202,7 +202,7 @@ Every push and pull request runs [GitHub Actions CI](.github/workflows/ci.yml) o
 - **`mypy --strict src/`** for strict type checking on the reusable package
 - **`pytest --cov=src/pydeep --cov-fail-under=85`** for the 22 unit tests in [`tests/`](tests/) (currently 100% statement and branch coverage on `src/pydeep/`)
 
-**Remaining polish:** A handful of older study scripts in `experiments/learning-codes/` still have minor lint warnings to clean up.
+**Known issue:** `ruff check .` currently reports 15 lint issues in older study scripts under `experiments/learning-codes/` and in `markdown-to-html/main.py` (13 are auto-fixable with `ruff check --fix .`). Until they are fixed, the lint step, and therefore the CI badge, fails even though format check, `mypy --strict` and the tests pass. `src/` and `tests/` are clean.
 
 ---
 
@@ -217,7 +217,7 @@ Every push and pull request runs [GitHub Actions CI](.github/workflows/ci.yml) o
 | **5. Debugging casebook** | Small broken examples with failing tests, root causes, and fixes | Planned |
 | **6. Rebuild to understand** | Custom LRU cache and `dataclass` implementations tested against stdlib | Planned |
 | **7. Under the hood** | Bytecode (`dis`), memory model, GIL, and `asyncio` notes + experiments | Planned |
-| **8. Repo polish** | Clean up remaining lint in `experiments/learning-codes/`, add a doc link checker | Planned |
+| **8. Repo polish** | Fix the 15 remaining lint issues to turn CI green, add a doc link checker (evidence links in `SKILLS.md` drifted after folder renames), finish the `markdown-to-html` converter | Planned |
 
 ---
 
