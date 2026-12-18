@@ -118,14 +118,14 @@ Last reviewed: **December 2026**
 
 | Skill | What I can do | Evidence |
 |---|---|---|
-| Creating arrays | 0-D, 1-D and multi-dimensional arrays, `ndim` and `shape` | [`zero-dim-arr.py`](experiments/learning-codes/library/numpy/zero-dim-arr.py), [`single-dim-arr.py`](experiments/learning-codes/library/numpy/single-dim-arr.py), [`multi-dim-arr.py`](experiments/learning-codes/library/numpy/multi-dim-arr.py) |
-| Indexing and slicing | Index across several dimensions, slice with steps, reverse | [`slicing.py`](experiments/learning-codes/library/numpy/slicing.py), [`multi-dim-indexing.py`](experiments/learning-codes/library/numpy/multi-dim-indexing.py) |
-| Vectorized math | Scalar and element-wise arithmetic, math functions without loops | [`arithmetic-scalar.py`](experiments/learning-codes/library/numpy/arithmetic-scalar.py), [`element-wise-arthimetic.py`](experiments/learning-codes/library/numpy/element-wise-arthimetic.py), [`arithmetic-vector.py`](experiments/learning-codes/library/numpy/arithmetic-vector.py) |
-| Aggregation | Sum, mean, standard deviation, variance, min, max, argmin, argmax, along an axis | [`aggregate-function.py`](experiments/learning-codes/library/numpy/aggregate-function.py) |
-| Broadcasting | Explain the shape rules and use them on `(1, n)` and `(n, 1)` arrays | [`broadcasting.py`](experiments/learning-codes/library/numpy/broadcasting.py) |
-| Filtering | Boolean masks, comparison operators, `np.where` | [`filtering.py`](experiments/learning-codes/library/numpy/filtering.py), [`comp-operator.py`](experiments/learning-codes/library/numpy/comp-operator.py) |
-| Random numbers | Seeded generators, random integers, floats and uniform values | [`rand-num.py`](experiments/learning-codes/library/numpy/rand-num.py), [`uniform_rng.py`](experiments/learning-codes/library/numpy/uniform_rng.py) |
-| Reference and practice | Wrote a full NumPy guide and worked through a tutorial and workbook; the 100 exercises are partly done | [`NumPy.md`](curriculum/numpy/NumPy.md), [`Numpy-tutorial.ipynb`](experiments/learning-codes/library/numpy/Numpy-tutorial.ipynb), [`Numpy-workbook.ipynb`](experiments/learning-codes/library/numpy/Numpy-workbook.ipynb), [`100_Numpy_exercises.ipynb`](experiments/learning-codes/library/numpy/100_Numpy_exercises.ipynb) |
+| Creating arrays | 0-D, 1-D and multi-dimensional arrays, `ndim` and `shape` | [`array_0d.py`](experiments/learning-codes/library/numpy/01_array_and_dimensions/array_0d.py), [`array_1d.py`](experiments/learning-codes/library/numpy/01_array_and_dimensions/array_1d.py), [`array_nd.py`](experiments/learning-codes/library/numpy/01_array_and_dimensions/array_nd.py) |
+| Indexing and slicing | Index across several dimensions, slice with steps, reverse | [`slicing.py`](experiments/learning-codes/library/numpy/02_indexing_and_slicing/slicing.py), [`indexing_nd.py`](experiments/learning-codes/library/numpy/02_indexing_and_slicing/indexing_nd.py) |
+| Vectorized math | Scalar and element-wise arithmetic, math functions without loops | [`arithmetic_scalar.py`](experiments/learning-codes/library/numpy/03_operations_and_broadcasting/arithmetic_scalar.py), [`element_wise_arithmetic.py`](experiments/learning-codes/library/numpy/03_operations_and_broadcasting/element_wise_arithmetic.py), [`arithmetic_vector.py`](experiments/learning-codes/library/numpy/03_operations_and_broadcasting/arithmetic_vector.py) |
+| Aggregation | Sum, mean, standard deviation, variance, min, max, argmin, argmax, along an axis | [`aggregate_function.py`](experiments/learning-codes/library/numpy/03_operations_and_broadcasting/aggregate_function.py) |
+| Broadcasting | Explain the shape rules and use them on `(1, n)` and `(n, 1)` arrays | [`broadcasting.py`](experiments/learning-codes/library/numpy/04_randoms/broadcasting.py) |
+| Filtering | Boolean masks, comparison operators, `np.where` | [`filtering.py`](experiments/learning-codes/library/numpy/02_indexing_and_slicing/filtering.py), [`comp_operator.py`](experiments/learning-codes/library/numpy/03_operations_and_broadcasting/comp_operator.py) |
+| Random numbers | Seeded generators, random integers, floats and uniform values | [`random_numbers.py`](experiments/learning-codes/library/numpy/04_randoms/random_numbers.py), [`uniform_rng.py`](experiments/learning-codes/library/numpy/04_randoms/uniform_rng.py) |
+| Reference and practice | Wrote a full NumPy guide and worked through a tutorial and workbook; the 100 exercises are partly done | [`NumPy.md`](curriculum/numpy/NumPy.md), [`Numpy-tutorial.ipynb`](experiments/learning-codes/library/numpy/notebooks/Numpy-tutorial.ipynb), [`Numpy-workbook.ipynb`](experiments/learning-codes/library/numpy/notebooks/Numpy-workbook.ipynb), [`100_Numpy_exercises.ipynb`](experiments/learning-codes/library/numpy/notebooks/100_Numpy_exercises.ipynb) |
 
 **Still to learn:** structured arrays, `np.einsum`, memory layout and views versus copies, performance profiling.
 
@@ -137,13 +137,13 @@ Last reviewed: **December 2026**
 
 | Skill | What I can do | Evidence |
 |---|---|---|
-| Vectors and matrices | Create and add vectors, build matrices | [`vectoradd.py`](experiments/learning-codes/linalg/vectoradd.py), [`firstmatrix.py`](experiments/learning-codes/linalg/firstmatrix.py), [`raw.py`](experiments/learning-codes/linalg/raw.py) |
-| Solving systems | Solve small systems with elimination and with `np.linalg.solve`, and compare the answers | [`elimination.py`](experiments/learning-codes/linalg/elimination.py), [`elimination_method.py`](experiments/learning-codes/linalg/elimination_method.py), [`numpy_and_det.py`](experiments/learning-codes/linalg/numpy_and_det.py) |
-| Classifying systems | Tell whether a system has one, none or infinitely many solutions | [`elimination.py`](experiments/learning-codes/linalg/elimination.py) |
-| Visualizing equations | Plot a line and mark its intercepts with Matplotlib | [`equation.py`](experiments/learning-codes/linalg/equation.py) |
-| Cost of algorithms | Measure how recursive determinants blow up compared with `np.linalg.solve`, and count elimination steps | [`det-exp.py`](experiments/learning-codes/linalg/det-exp.py), [`Counting_steps.py`](experiments/learning-codes/linalg/Counting_steps.py) |
+| Vectors and matrices | Add, subtract and scale vectors; dot products, magnitude and the angle between vectors; build matrices, transpose, multiply (`@`), and show that `A @ B` is not `B @ A` and that `*` is element-wise | [`vector_addition.py`](experiments/learning-codes/linalg/01_vectors/vector_addition.py), [`dot_products.py`](experiments/learning-codes/linalg/01_vectors/dot_products.py), [`vector_magnitude.py`](experiments/learning-codes/linalg/01_vectors/vector_magnitude.py), [`vector_operation_and_angles.py`](experiments/learning-codes/linalg/01_vectors/vector_operation_and_angles.py), [`matrix_intro.py`](experiments/learning-codes/linalg/02_matrices/matrix_intro.py), [`matrix_operation.py`](experiments/learning-codes/linalg/02_matrices/matrix_operation.py) |
+| Solving systems | Solve a 2x2 system by elimination and back-substitution, then check it with `np.linalg.solve` and a determinant ratio (Cramer's rule) | [`elimination_2x2.py`](experiments/learning-codes/linalg/03_linear_systems/elimination_2x2.py), [`solve_and_cramers_rule.py`](experiments/learning-codes/linalg/03_linear_systems/solve_and_cramers_rule.py) |
+| Classifying systems | Tell whether a 2x2 system has one, none or infinitely many solutions | [`classify_2x2_system.py`](experiments/learning-codes/linalg/03_linear_systems/classify_2x2_system.py) |
+| Visualizing equations | Plot a line and mark its intercepts with Matplotlib | [`plot_linear_equations.py`](experiments/learning-codes/linalg/03_linear_systems/plot_linear_equations.py) |
+| Cost of algorithms | Time a recursive determinant against NumPy, and count how elimination work grows like n³/3 | [`determinant_benchmarks.py`](experiments/learning-codes/linalg/04_determinants_and_complexity/determinant_benchmarks.py), [`elimination_complexity.py`](experiments/learning-codes/linalg/04_determinants_and_complexity/elimination_complexity.py) |
 
-**Still to learn:** my own code experiments for eigenvalues, decompositions (LU, QR, SVD, Cholesky) and numerical stability. The SciPy notes in [Module 2](curriculum/scipy/Module%2002%20-%20Linear-algebra/) explain these topics, but `experiments/learning-codes/linalg/` does not yet have experiments that prove them, so no claim is made.
+**Still to learn:** row exchanges and pivoting (`classify_2x2_system.py` stops when the first coefficient is 0), systems larger than 2x2, my own code experiments for eigenvalues, decompositions (LU, QR, SVD, Cholesky) and numerical stability. The SciPy notes in [Module 2](curriculum/scipy/Module%2002%20-%20Linear-algebra/) explain these topics, but `experiments/learning-codes/linalg/` does not yet have experiments that prove them, so no claim is made.
 
 ---
 
@@ -153,10 +153,10 @@ Last reviewed: **December 2026**
 
 | Skill | What I can do | Evidence |
 |---|---|---|
-| Importing SciPy | Import submodules, alias them, and import a single function | [`how-to-import.ipynb`](experiments/learning-codes/library/scipy/how-to-import.ipynb) |
-| Optimization basics | Minimize a function with `minimize` and `minimize_scalar` | [`how-to-import.ipynb`](experiments/learning-codes/library/scipy/how-to-import.ipynb) |
-| Sparse matrices | Build a sparse matrix from coordinates with `csr_array` | [`main.ipynb`](experiments/learning-codes/library/scipy/main.ipynb) |
-| NumPy foundations for SciPy | Revise arrays, indexing, broadcasting and `np.linalg.solve` before using SciPy | [`Numpy-refresher.ipynb`](experiments/learning-codes/library/scipy/Numpy-refresher.ipynb) |
+| Importing SciPy | Import submodules, alias them, and import a single function | [`how-to-import.ipynb`](experiments/learning-codes/library/scipy/notebooks/how-to-import.ipynb) |
+| Optimization basics | Minimize a function with `minimize` and `minimize_scalar` | [`how-to-import.ipynb`](experiments/learning-codes/library/scipy/notebooks/how-to-import.ipynb) |
+| Sparse matrices | Build a sparse matrix from coordinates with `csr_array` | [`main.ipynb`](experiments/learning-codes/library/scipy/notebooks/main.ipynb) |
+| NumPy foundations for SciPy | Revise arrays, indexing, broadcasting and `np.linalg.solve` before using SciPy | [`Numpy-refresher.ipynb`](experiments/learning-codes/library/scipy/notebooks/Numpy-refresher.ipynb) |
 
 **Study material, not a skill claim:** I have written SciPy course notes for [Foundations](curriculum/scipy/Module%2000%20-%20Foundations.md), [Special functions](curriculum/scipy/Module%2001%20-%20Special%20-functions.md) and [Linear algebra](curriculum/scipy/Module%2002%20-%20Linear-algebra/Solving-and-measuring.md) (three phases). Each skill above moves up only when there is code in the repo that uses it.
 
@@ -170,12 +170,13 @@ Last reviewed: **December 2026**
 
 | Skill | What I can do | Evidence |
 |---|---|---|
-| Basic charts | Line, bar, pie, scatter and histogram plots | [`basic.py`](experiments/learning-codes/library/matplotlib/basic.py), [`bar-charts.py`](experiments/learning-codes/library/matplotlib/bar-charts.py), [`pie-charts.py`](experiments/learning-codes/library/matplotlib/pie-charts.py), [`scatter-plot.py`](experiments/learning-codes/library/matplotlib/scatter-plot.py), [`histograms.py`](experiments/learning-codes/library/matplotlib/histograms.py) |
-| Plot styling | Titles, labels, grid lines and subplots | [`labels-title.py`](experiments/learning-codes/library/matplotlib/labels-title.py), [`grid-lines.py`](experiments/learning-codes/library/matplotlib/grid-lines.py), [`subplots.py`](experiments/learning-codes/library/matplotlib/subplots.py) |
-| Figure and axes model | Explain the difference and use the object-oriented `fig, ax` style | [`Plotting-matplotlib.ipynb`](experiments/learning-codes/library/matplotlib/Plotting-matplotlib.ipynb) |
-| pandas basics | Create a Series with labels, use `.loc`, build a DataFrame from a dictionary, filter rows | [`basicpd.py`](experiments/learning-codes/library/pandas/basicpd.py), [`dict-pd.py`](experiments/learning-codes/library/pandas/dict-pd.py), [`filteringpd.py`](experiments/learning-codes/library/pandas/filteringpd.py) |
+| Basic charts | Line, bar, pie, scatter and histogram plots | [`pyplot_intro.py`](experiments/learning-codes/library/matplotlib/01_basics_and_styling/pyplot_intro.py), [`bar_charts.py`](experiments/learning-codes/library/matplotlib/02_chart_types/bar_charts.py), [`pie_charts.py`](experiments/learning-codes/library/matplotlib/02_chart_types/pie_charts.py), [`scatter_plot.py`](experiments/learning-codes/library/matplotlib/02_chart_types/scatter_plot.py), [`histograms.py`](experiments/learning-codes/library/matplotlib/02_chart_types/histograms.py) |
+| Plot styling | Titles, labels, grid lines and subplots | [`labels_and_titles.py`](experiments/learning-codes/library/matplotlib/01_basics_and_styling/labels_and_titles.py), [`grid_lines.py`](experiments/learning-codes/library/matplotlib/01_basics_and_styling/grid_lines.py), [`subplots.py`](experiments/learning-codes/library/matplotlib/03_layouts/subplots.py) |
+| Figure and axes model | Explain the difference and use the object-oriented `fig, ax` style | [`Plotting-matplotlib.ipynb`](experiments/learning-codes/library/matplotlib/notebooks/Plotting-matplotlib.ipynb) |
+| pandas basics | Create a Series with labels, use `.loc` and `.iloc`, build a Series from a dictionary, build a DataFrame with row labels and add a row, filter a Series with a condition | [`series_intro.py`](experiments/learning-codes/library/pandas/01_series_and_dataframes/series_intro.py), [`dataframe.py`](experiments/learning-codes/library/pandas/01_series_and_dataframes/dataframe.py), [`filtering.py`](experiments/learning-codes/library/pandas/03_filtering/filtering.py), [`series_from_dict.py`](experiments/learning-codes/library/pandas/01_series_and_dataframes/series_from_dict.py) |
+| Reading files | Load CSV and JSON with `read_csv` and `read_json`, locate the data file next to the script with `pathlib`, and print every row with `to_string()` | [`importing.py`](experiments/learning-codes/library/pandas/02_data_io/importing.py), [`import_json.py`](experiments/learning-codes/library/pandas/02_data_io/import_json.py) |
 
-**Still to learn:** pandas beyond the basics (reading files, grouping, merging, cleaning), and using either library inside a project.
+**Still to learn:** pandas beyond the basics (grouping, merging, cleaning, writing files), and using either library inside a project.
 
 ---
 

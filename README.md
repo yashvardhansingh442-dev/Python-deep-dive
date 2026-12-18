@@ -58,7 +58,7 @@ Every topic follows a five-step workflow:
 | Folder / File | Purpose | Current Contents |
 |---|---|---|
 | [`curriculum/`](curriculum/) | Beginner-friendly notes with runnable examples | 15 core Python notes, NumPy guide, SciPy Modules 0–2 |
-| [`experiments/learning-codes/`](experiments/learning-codes/) | Hands-on practice scripts and notebooks | 100 Python study scripts, 8 Jupyter notebooks, and a generated Django starter project |
+| [`experiments/learning-codes/`](experiments/learning-codes/) | Hands-on practice scripts and notebooks | 99 Python study scripts, 8 Jupyter notebooks, and a generated Django starter project |
 | [`experiments/projects/`](experiments/projects/) | Small programs built from what I learn | 2 projects (`SpendSense`, `markdown-to-html`) |
 | [`docs/`](docs/) | Reference books, research papers, and reading notes | 6 books, 14 papers, 12 paper summaries |
 | [`src/pydeep/`](src/pydeep/) | Reusable, strictly typed Python package | Validated CLI input helpers (`inputs.py`) |

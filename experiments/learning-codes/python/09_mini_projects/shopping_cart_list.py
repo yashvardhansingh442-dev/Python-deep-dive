@@ -69,7 +69,7 @@ else:
     total = 0  # Store the final bill amount
 
     # Get items, prices and quantities together
-    for food, price, qty in zip(foods, prices, quantities):
+    for food, price, qty in zip(foods, prices, quantities, strict=True):
 
         item_total = price * qty  # Calculate item cost
         total += item_total       # Add item cost to final total
