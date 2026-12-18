@@ -54,3 +54,6 @@ benchmarks/results/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# ---- Local databases --------------------------------------------------------
+*.sqlite3
