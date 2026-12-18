@@ -58,7 +58,7 @@ Every topic follows a five-step workflow:
 | Folder / File | Purpose | Current Contents |
 |---|---|---|
 | [`curriculum/`](curriculum/) | Beginner-friendly notes with runnable examples | 15 core Python notes, NumPy guide, SciPy Modules 0–2 |
-| [`experiments/learning-codes/`](experiments/learning-codes/) | Hands-on practice scripts and notebooks | 99 Python study scripts, 8 Jupyter notebooks, and a generated Django starter project |
+| [`experiments/learning-codes/`](experiments/learning-codes/) | Hands-on practice scripts and notebooks | 98 Python study scripts, 8 Jupyter notebooks, and a generated Django starter project |
 | [`experiments/projects/`](experiments/projects/) | Small programs built from what I learn | 2 projects (`SpendSense`, `markdown-to-html`) |
 | [`docs/`](docs/) | Reference books, research papers, and reading notes | 6 books, 14 papers, 12 paper summaries |
 | [`src/pydeep/`](src/pydeep/) | Reusable, strictly typed Python package | Validated CLI input helpers (`inputs.py`) |
@@ -197,12 +197,12 @@ python -m venv .venv
 
 Every push and pull request runs [GitHub Actions CI](.github/workflows/ci.yml) on **Python 3.11 and 3.12**:
 
-- **`ruff check .`** for linting and import sorting
+- **`ruff check .`** for linting and import sorting across the whole repo, including the study scripts
 - **`ruff format --check src/ tests/`** for consistent formatting on the package and tests
 - **`mypy --strict src/`** for strict type checking on the reusable package
 - **`pytest --cov=src/pydeep --cov-fail-under=85`** for the 22 unit tests in [`tests/`](tests/) (currently 100% statement and branch coverage on `src/pydeep/`)
 
-**Known issue:** `ruff check .` currently reports 15 lint issues in older study scripts under `experiments/learning-codes/` and in `markdown-to-html/main.py` (13 are auto-fixable with `ruff check --fix .`). Until they are fixed, the lint step, and therefore the CI badge, fails even though format check, `mypy --strict` and the tests pass. `src/` and `tests/` are clean.
+All four checks pass on `main`. The formatting check covers only `src/` and `tests/`, while linting covers everything, so a lint slip in a study script still turns the badge red.
 
 ---
 
@@ -217,7 +217,7 @@ Every push and pull request runs [GitHub Actions CI](.github/workflows/ci.yml) o
 | **5. Debugging casebook** | Small broken examples with failing tests, root causes, and fixes | Planned |
 | **6. Rebuild to understand** | Custom LRU cache and `dataclass` implementations tested against stdlib | Planned |
 | **7. Under the hood** | Bytecode (`dis`), memory model, GIL, and `asyncio` notes + experiments | Planned |
-| **8. Repo polish** | Fix the 15 remaining lint issues to turn CI green, add a doc link checker (evidence links in `SKILLS.md` drifted after folder renames), finish the `markdown-to-html` converter | Planned |
+| **8. Repo polish** | Lint is clean and CI is green; next: add a doc link checker (evidence links in `SKILLS.md` drifted after folder renames), finish the `markdown-to-html` converter | In progress |
 
 ---
 
