@@ -39,8 +39,11 @@ jobs:
       - name: Lint (ruff)
         run: ruff check .
 
+      - name: Format check (ruff)
+        run: ruff format --check src/ tests/
+
       - name: Type check (mypy --strict)
         run: mypy --strict src/
 
       - name: Tests (pytest)
-        run: pytest
+        run: pytest --cov=src/pydeep --cov-report=term-missing --cov-fail-under=85

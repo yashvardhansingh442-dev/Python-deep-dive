@@ -198,10 +198,11 @@ python -m venv .venv
 Every push and pull request runs [GitHub Actions CI](.github/workflows/ci.yml) on **Python 3.11 and 3.12**:
 
 - **`ruff check .`** for linting and import sorting
+- **`ruff format --check src/ tests/`** for consistent formatting on the package and tests
 - **`mypy --strict src/`** for strict type checking on the reusable package
-- **`pytest`** for the 22 unit tests in [`tests/`](tests/) (currently 100% statement and branch coverage on `src/pydeep/`)
+- **`pytest --cov=src/pydeep --cov-fail-under=85`** for the 22 unit tests in [`tests/`](tests/) (currently 100% statement and branch coverage on `src/pydeep/`)
 
-**Known gaps:** `make cov` and `ruff format --check` are not enforced in CI yet, and `pyproject.toml` lint ignores for `experiments/learning-codes/` are being aligned after moving folders under `experiments/`.
+**Remaining polish:** A handful of older study scripts in `experiments/learning-codes/` still have minor lint warnings to clean up.
 
 ---
 
@@ -216,7 +217,7 @@ Every push and pull request runs [GitHub Actions CI](.github/workflows/ci.yml) o
 | **5. Debugging casebook** | Small broken examples with failing tests, root causes, and fixes | Planned |
 | **6. Rebuild to understand** | Custom LRU cache and `dataclass` implementations tested against stdlib | Planned |
 | **7. Under the hood** | Bytecode (`dis`), memory model, GIL, and `asyncio` notes + experiments | Planned |
-| **8. Repo polish** | Align `pyproject.toml` globs, add coverage/format to CI, clean up lint | Planned |
+| **8. Repo polish** | Clean up remaining lint in `experiments/learning-codes/`, add a doc link checker | Planned |
 
 ---
 
