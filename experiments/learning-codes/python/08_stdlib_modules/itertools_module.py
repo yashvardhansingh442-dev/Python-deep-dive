@@ -8,10 +8,8 @@ for i in itertools.count(1):
 
 
 # cycle(): Repeat elements of an iterable infinitely
-counter = 0
-for item in itertools.cycle(["A", "B", "C"]):
+for counter, item in enumerate(itertools.cycle(["A", "B", "C"]), start=1):
     print(item)
-    counter += 1
     if counter == 6:
         break
 
