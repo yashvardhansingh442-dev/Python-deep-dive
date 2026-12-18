@@ -7,7 +7,7 @@ print(result)
 
 
 # lru_cache(): Store previous function results to avoid recalculation
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def fibonacci(n):
     if n <= 1:
         return n

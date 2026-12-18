@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 # File paths
 input_file = Path("example.md")
 output_file = Path("index.html")
@@ -9,7 +8,7 @@ output_file = Path("index.html")
 # Read Markdown file
 def read_markdown(file_path):
 
-    with open(file_path, "r", encoding="utf-8") as file:
+    with open(file_path, encoding="utf-8") as file:
         content = file.read()
 
     return content
