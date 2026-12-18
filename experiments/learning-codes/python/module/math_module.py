@@ -1,4 +1,3 @@
-
 import math
 
 # Return the square root of a number
