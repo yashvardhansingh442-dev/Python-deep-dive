@@ -27,7 +27,7 @@ dev = [
     "ruff>=0.6",
     "mypy>=1.10",
     "numpy>=1.26",  # used by experiments/projects/numpy and experiments/learning-codes/linalg
-    "matplotlib>=3.8",  # used by experiments/learning-codes/linalg/equation.py
+    "matplotlib>=3.8",  # used by experiments/learning-codes/linalg/03_linear_systems/plot_linear_equations.py
 ]
 
 [tool.setuptools.packages.find]
@@ -75,8 +75,6 @@ select = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-# fixes/ keeps deliberately broken code, so don't lint-fail on it
-"fixes/**" = ["E", "F", "B", "SIM", "N"]
 "tests/**" = ["B011"]
 # experiments/learning-codes/ are study notes with long explanatory comments
 "experiments/learning-codes/**" = ["E501"]
