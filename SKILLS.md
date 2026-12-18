@@ -137,7 +137,7 @@ Last reviewed: **December 2026**
 
 | Skill | What I can do | Evidence |
 |---|---|---|
-| Vectors and matrices | Add, subtract and scale vectors; dot products, magnitude and the angle between vectors; build matrices, transpose, multiply (`@`), and show that `A @ B` is not `B @ A` and that `*` is element-wise | [`vector_addition.py`](experiments/learning-codes/linalg/01_vectors/vector_addition.py), [`dot_products.py`](experiments/learning-codes/linalg/01_vectors/dot_products.py), [`vector_magnitude.py`](experiments/learning-codes/linalg/01_vectors/vector_magnitude.py), [`vector_operation_and_angles.py`](experiments/learning-codes/linalg/01_vectors/vector_operation_and_angles.py), [`matrix_intro.py`](experiments/learning-codes/linalg/02_matrices/matrix_intro.py), [`matrix_operation.py`](experiments/learning-codes/linalg/02_matrices/matrix_operation.py) |
+| Vectors and matrices | Add, subtract and scale vectors; dot products, magnitude and the angle between vectors; build matrices, transpose, multiply (`@`), and show that `A @ B` is not `B @ A` and that `*` is element-wise | [`vector_addition.py`](experiments/learning-codes/linalg/01_vectors/vector_addition.py), [`vector_magnitude.py`](experiments/learning-codes/linalg/01_vectors/vector_magnitude.py), [`vector_operation_and_angles.py`](experiments/learning-codes/linalg/01_vectors/vector_operation_and_angles.py), [`matrix_intro.py`](experiments/learning-codes/linalg/02_matrices/matrix_intro.py), [`matrix_operation.py`](experiments/learning-codes/linalg/02_matrices/matrix_operation.py) |
 | Solving systems | Solve a 2x2 system by elimination and back-substitution, then check it with `np.linalg.solve` and a determinant ratio (Cramer's rule) | [`elimination_2x2.py`](experiments/learning-codes/linalg/03_linear_systems/elimination_2x2.py), [`solve_and_cramers_rule.py`](experiments/learning-codes/linalg/03_linear_systems/solve_and_cramers_rule.py) |
 | Classifying systems | Tell whether a 2x2 system has one, none or infinitely many solutions | [`classify_2x2_system.py`](experiments/learning-codes/linalg/03_linear_systems/classify_2x2_system.py) |
 | Visualizing equations | Plot a line and mark its intercepts with Matplotlib | [`plot_linear_equations.py`](experiments/learning-codes/linalg/03_linear_systems/plot_linear_equations.py) |
@@ -203,13 +203,13 @@ Last reviewed: **December 2026**
 | Skill | What I can do | Evidence |
 |---|---|---|
 | Project layout | `src/` layout, `pyproject.toml`, optional dependency groups | [`pyproject.toml`](pyproject.toml), [`src/pydeep/`](src/pydeep/) |
-| Linting and formatting | Configure and run `ruff`; `src/` and `tests/` are clean and formatted, but `ruff check .` still reports 15 issues in older study scripts, so the CI lint step fails until they are fixed | [`pyproject.toml`](pyproject.toml), [`ci.yml`](.github/workflows/ci.yml) |
+| Linting and formatting | Configure and run `ruff`; cleared the backlog of lint issues in the study scripts with `ruff check --fix .`, so `ruff check .` passes on the whole repo and CI is green | [`pyproject.toml`](pyproject.toml), [`ci.yml`](.github/workflows/ci.yml) |
 | Type checking | Run `mypy --strict` on a package | [`Makefile`](Makefile) |
 | Automation | Write a GitHub Actions workflow with a Python version matrix that runs lint, format check, `mypy --strict` and tests with an 85% coverage gate | [`ci.yml`](.github/workflows/ci.yml) |
 | Task running | Wrap common commands in a `Makefile` | [`Makefile`](Makefile) |
 | Virtual environments | Create and use a `.venv` | [`Makefile`](Makefile) |
 
-**Still to learn:** keeping CI green (fix the remaining lint, then treat a red build as a stop-the-line event), pre-commit hooks, a link checker for the docs, building and publishing a package.
+**Still to learn:** pre-commit hooks (so lint is caught before pushing, not after), a link checker for the docs, running `ruff format --check` on the whole repo, building and publishing a package.
 
 ---
 
@@ -264,7 +264,7 @@ No claims yet. These are the topics I intend to study and then write up with exp
 
 1. Finish `SpendSense`: summary report, then use the income value it already collects.
 2. Move reusable pieces into `src/pydeep/` with real tests, including fixtures.
-3. Make CI green: fix the 15 `ruff check .` issues in `experiments/learning-codes/` and `markdown-to-html`, then add a link checker so evidence links in this file cannot drift again.
+3. Add a link checker to CI so evidence links in this file cannot drift again, and a pre-commit hook so lint problems are caught before they are pushed.
 4. Start the debugging casebook: small broken examples, the cause and the fix.
 
 ---
