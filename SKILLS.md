@@ -45,11 +45,11 @@ Last reviewed: **December 2026**
 
 | Skill | What I can do | Evidence |
 |---|---|---|
-| Variables and naming | Create and reassign variables, explain that a name points to a value, follow naming rules | [`variable.md`](curriculum/variable.md), [`var.py`](experiments/learning-codes/python/variable/var.py) |
-| Data types | Use `int`, `float`, `str`, `bool`, check types with `type()` | [`datatypes.md`](curriculum/datatypes.md), [`datatype_check.py`](experiments/learning-codes/python/datatype/datatype_check.py) |
-| Type casting | Convert between types, and know that implicit and explicit casting differ | [`typecasting.py`](experiments/learning-codes/python/basics/typecasting.py) |
+| Variables and naming | Create and reassign variables, explain that a name points to a value, follow naming rules | [`variable.md`](curriculum/variable.md), [`variable.py`](experiments/learning-codes/python/02_variable_and_types/variable.py) |
+| Data types | Use `int`, `float`, `str`, `bool`, check types with `type()` | [`datatypes.md`](curriculum/datatypes.md), [`datatype_check.py`](experiments/learning-codes/python/02_variable_and_types/datatype_check.py) |
+| Type casting | Convert between types, and know that implicit and explicit casting differ | [`typecasting.py`](experiments/learning-codes/python/01_basics/typecasting.py) |
 | Operators | Arithmetic, comparison, logical and assignment operators; identity versus equality; operator precedence | [`operator.md`](curriculum/operator.md) |
-| User input and output | Read with `input()`, format with f-strings | [`inp-user.py`](experiments/learning-codes/python/basics/inp-user.py), [`f-string.py`](experiments/learning-codes/python/string/f-string.py), [`rectangle_area.py`](experiments/learning-codes/python/rectangle_area.py) |
+| User input and output | Read with `input()`, format with f-strings | [`user_input.py`](experiments/learning-codes/python/01_basics/user_input.py), [`f_string.py`](experiments/learning-codes/python/03_strings/f_string.py), [`rectangle_area.py`](experiments/learning-codes/python/09_mini_projects/rectangle_area.py) |
 | Conditionals | `if` / `elif` / `else`, nested conditions, truthy and falsy values, ternary expressions | [`conditionals.md`](curriculum/conditionals.md) |
 | Loops | `for`, `while`, `break`, `continue`, loop `else`, nested loops | [`loops.md`](curriculum/loops.md) |
 
@@ -93,7 +93,7 @@ Last reviewed: **December 2026**
 | Exceptions | `try` / `except` / `else` / `finally`, catching specific exceptions, reading the exception object | [`exception_handling.md`](curriculum/exception_handling.md) |
 | Raising errors | Raise built-in exceptions and define custom ones | same note |
 | File I/O | Open files with `with`, read and write text, handle missing files safely | [`files_io.md`](curriculum/files_io.md), [`main.py`](experiments/projects/python/markdown-to-html/main.py) |
-| Defensive input | Reject bad values (non-numbers, negatives, wrong counts, `nan` and `inf`) instead of crashing | [`inputs.py`](src/pydeep/inputs.py), [`shoppin-cart.py`](experiments/learning-codes/python/shoppin-cart.py) |
+| Defensive input | Reject bad values (non-numbers, negatives, wrong counts, `nan` and `inf`) instead of crashing | [`inputs.py`](src/pydeep/inputs.py), [`shopping_cart_list.py`](experiments/learning-codes/python/09_mini_projects/shopping_cart_list.py) |
 
 ---
 
@@ -106,9 +106,9 @@ Last reviewed: **December 2026**
 | Classes and objects | Define classes, `__init__`, instance methods | [`OOPs-basic.md`](curriculum/OOPs-basic.md) |
 | Attributes | Tell class attributes from instance attributes | same note |
 | Inheritance and encapsulation | Basic inheritance with `super()`, convention-based privacy | same note |
-| Dunder methods | Implement `__eq__`, `__repr__` and `__str__`, and explain `==` versus `is` | [`__eq__.py`](experiments/learning-codes/python/basics/__eq__.py), [`OOPs-basic.md`](curriculum/OOPs-basic.md) |
+| Dunder methods | Implement `__eq__`, `__repr__` and `__str__`, and explain `==` versus `is` | [`dunder_eq.py`](experiments/learning-codes/python/07_oops/dunder_eq.py), [`OOPs-basic.md`](curriculum/OOPs-basic.md) |
 
-**Still to learn:** properties, `__slots__`, abstract base classes, dataclasses, composition versus inheritance.
+**Still to learn:** `__hash__` (defining `__eq__` without it makes a class unhashable, so `Point` in `dunder_eq.py` cannot go in a set or be a dict key yet), properties, `__slots__`, abstract base classes, dataclasses, composition versus inheritance.
 
 ---
 
@@ -191,7 +191,7 @@ Last reviewed: **December 2026**
 | Entry point | Use `main()` and `if __name__ == "__main__":` | [`SpendSense.py`](experiments/projects/numpy/SpendSense.py), [`main.py`](experiments/projects/python/markdown-to-html/main.py) |
 | Separating logic from I/O | Input helpers take `input_fn`/`output_fn`, so they can be tested | [`inputs.py`](src/pydeep/inputs.py) |
 
-**Still to learn:** command-line arguments, packaging a small tool, finishing a project end to end (`SpendSense` still has no report).
+**Still to learn:** command-line arguments, packaging a small tool, and finishing a project end to end (`SpendSense` still has no report, and `markdown-to-html` only wraps the raw text in an HTML page; it does not convert Markdown syntax yet).
 
 ---
 
@@ -202,13 +202,13 @@ Last reviewed: **December 2026**
 | Skill | What I can do | Evidence |
 |---|---|---|
 | Project layout | `src/` layout, `pyproject.toml`, optional dependency groups | [`pyproject.toml`](pyproject.toml), [`src/pydeep/`](src/pydeep/) |
-| Linting and formatting | Configure and run `ruff`; the older study scripts and notebooks still have warnings to clean up | [`pyproject.toml`](pyproject.toml) |
+| Linting and formatting | Configure and run `ruff`; `src/` and `tests/` are clean and formatted, but `ruff check .` still reports 15 issues in older study scripts, so the CI lint step fails until they are fixed | [`pyproject.toml`](pyproject.toml), [`ci.yml`](.github/workflows/ci.yml) |
 | Type checking | Run `mypy --strict` on a package | [`Makefile`](Makefile) |
-| Automation | Write a GitHub Actions workflow with a Python version matrix | [`ci.yml`](.github/workflows/ci.yml) |
+| Automation | Write a GitHub Actions workflow with a Python version matrix that runs lint, format check, `mypy --strict` and tests with an 85% coverage gate | [`ci.yml`](.github/workflows/ci.yml) |
 | Task running | Wrap common commands in a `Makefile` | [`Makefile`](Makefile) |
 | Virtual environments | Create and use a `.venv` | [`Makefile`](Makefile) |
 
-**Still to learn:** running coverage and format checks in CI, pre-commit hooks, building and publishing a package.
+**Still to learn:** keeping CI green (fix the remaining lint, then treat a red build as a stop-the-line event), pre-commit hooks, a link checker for the docs, building and publishing a package.
 
 ---
 
@@ -234,10 +234,11 @@ Last reviewed: **December 2026**
 | Parametrized tests | Run one test over many bad inputs with `@pytest.mark.parametrize` | [`test_inputs.py`](tests/test_inputs.py) |
 | Testing code that reads input | Replace `input()` and `print()` with scripted fakes, so no keyboard is needed | [`test_inputs.py`](tests/test_inputs.py) (`scripted`, `run`) |
 | Edge cases | Cover tricky inputs such as `"²"`, `nan` and `inf` | [`test_inputs.py`](tests/test_inputs.py) |
+| Coverage | Measure branch coverage and enforce a minimum in CI | [`pyproject.toml`](pyproject.toml), [`ci.yml`](.github/workflows/ci.yml) |
 
 The suite has 22 tests: 21 for `pydeep.inputs` and one version smoke test.
 
-**Still to learn:** fixtures, testing files and exceptions, mocking, measuring coverage in CI, testing numerical code.
+**Still to learn:** fixtures, testing files and exceptions, mocking, testing numerical code, and testing beyond `pydeep.inputs` (coverage is 100% there only because the package is small).
 
 ---
 
@@ -262,14 +263,14 @@ No claims yet. These are the topics I intend to study and then write up with exp
 
 1. Finish `SpendSense`: summary report, then use the income value it already collects.
 2. Move reusable pieces into `src/pydeep/` with real tests, including fixtures.
-3. Clean up the lint warnings in `experiments/learning-codes/` and add coverage and format checks to CI.
+3. Make CI green: fix the 15 `ruff check .` issues in `experiments/learning-codes/` and `markdown-to-html`, then add a link checker so evidence links in this file cannot drift again.
 4. Start the debugging casebook: small broken examples, the cause and the fix.
 
 ---
 
 ## How this page is kept honest
 
-- A skill is only listed if a file in this repo shows it.
+- A skill is only listed if a file in this repo shows it, and the evidence link must resolve. Files get renamed, so links are re-checked at every review.
 - A skill moves from 🟡 to 🟢 only when I have used it in a project, not just in an example.
 - Course notes I have written are study material. They do not count as a skill until code in the repo uses the idea.
 - When I find I was wrong about something, I change the level and say why.
