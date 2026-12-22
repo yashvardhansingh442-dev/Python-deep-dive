@@ -57,3 +57,5 @@ Desktop.ini
 
 # ---- Local databases --------------------------------------------------------
 *.sqlite3
+
+docs/books/*.pdf
